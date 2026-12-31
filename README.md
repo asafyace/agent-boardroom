@@ -1,6 +1,6 @@
 # Agent boardroom
 
-[![tests](https://github.com/asafyace/agent-boardroom/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/asafyace/agent-boardroom/actions/workflows/test.yml) [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![tests](https://github.com/asafyace/agent-boardroom/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/asafyace/agent-boardroom/actions/workflows/test.yml) [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) ![node 22.18+](https://img.shields.io/badge/node-22.18%2B-339933)
 
 I had built a board of agents before. When a model call failed, that one quietly fell back to a canned answer, and nobody could tell.
 
