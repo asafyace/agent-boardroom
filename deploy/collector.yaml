@@ -1,0 +1,48 @@
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 256
+  # What the board recommends in the demo: keep errors and slow requests, sample the rest.
+  # The decision waits until the debate is over, because a debate goes wrong in the middle.
+  tail_sampling:
+    decision_wait: 30s
+    num_traces: 5000
+    policies:
+      - name: something failed
+        type: status_code
+        status_code: { status_codes: [ERROR] }
+      - name: somebody was absent
+        type: string_attribute
+        string_attribute: { key: boardroom.outcome, values: [degraded, failed] }
+      - name: slow
+        type: latency
+        latency: { threshold_ms: 20000 }
+      - name: a share of the healthy ones
+        type: probabilistic
+        probabilistic:
+          sampling_percentage: ${env:KEEP_HEALTHY_PERCENT}
+
+exporters:
+  otlp_grpc/jaeger:
+    endpoint: jaeger:4317
+    tls: { insecure: true }
+  prometheus:
+    endpoint: 0.0.0.0:8889
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, tail_sampling]
+      exporters: [otlp_grpc/jaeger]
+    # Metrics are counted in the app, before sampling, so the numbers stay right when traces are dropped.
+    metrics:
+      receivers: [otlp]
+      processors: [memory_limiter]
+      exporters: [prometheus]

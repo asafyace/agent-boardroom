@@ -1,0 +1,25 @@
+groups:
+  - name: boardroom
+    rules:
+      - alert: DecisionWithoutTheWholeBoard
+        expr: sum(increase(boardroom_debates_total{boardroom_outcome="degraded"}[5m])) > 0
+        labels: { severity: warning }
+        annotations:
+          summary: A decision was made while somebody was missing
+          description: The verdict may differ from what the full board would choose. Open the trace and look for boardroom.absent.
+
+      - alert: DebatesStopping
+        expr: sum(increase(boardroom_debates_total{boardroom_outcome="failed"}[5m])) > 0
+        labels: { severity: critical }
+        annotations:
+          summary: Too few members were left to decide
+          description: More than half of a board has to stay. Check whether the model provider is down.
+
+      - alert: AgentKeepsFailing
+        expr: |
+          sum by (gen_ai_agent_id) (increase(boardroom_agent_turns_total{boardroom_outcome="failed"}[5m]))
+            / sum by (gen_ai_agent_id) (increase(boardroom_agent_turns_total[5m])) > 0.2
+        for: 30s
+        labels: { severity: warning }
+        annotations:
+          summary: "{{ $labels.gen_ai_agent_id }} fails more than one turn in five"
