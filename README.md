@@ -9,7 +9,7 @@ Five AI agents debate a decision and vote. When one of them quietly breaks, the 
 <tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/degraded_board_dark.svg"><img src="docs/degraded_board_light.svg" alt="Iris has left the board. Maya backs A, Theo backs B, Omar and Lena back C. Option C is chosen."></picture></td></tr>
 </table>
 
-The page looks healthy both times. The trace doesn't:
+A screen that shows only the answer would look healthy both times. The trace doesn't:
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/degraded_trace_dark.svg"><img src="docs/degraded_trace_light.svg" alt="Trace of the second debate. Iris has two failed attempts marked 503 during the openings and never appears again."></picture>
 
@@ -72,7 +72,7 @@ flowchart LR
   prometheus --> grafana
 ```
 
-One debate is one trace. Under it are four phases: openings, cross examination, vote and verdict. Each phase holds the turns of the agents, and each turn holds its model calls, up to two. Members score every option, the chair sets the two that disagree most against each other, and then everybody votes. Votes are weighted by confidence.
+One debate is one trace. Under it are four phases: openings, cross examination, vote and verdict. Each phase holds the turns of the agents, and each turn holds its model calls, up to two. Members score every option, the chair sets up to two pairs that disagree most against each other, and then everybody votes. Votes are weighted by confidence.
 
 | Look here | For this |
 |---|---|
