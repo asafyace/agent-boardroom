@@ -1,6 +1,10 @@
 # Agent boardroom
 
-Five AI agents debate a decision and vote. When one of them quietly breaks, the board still answers with full confidence, and the answer can be a different one. This project makes that visible.
+I had built a board of agents before. When a model call failed, that one quietly fell back to a canned answer, and nobody could tell.
+
+Five AI agents debate a decision and vote, and OpenTelemetry shows who broke, what it cost and whether the answer changed.
+
+A board with a missing member still answers with full confidence, and the answer can be a different one.
 
 [Watch the two and a half minute video](https://youtu.be/GbJWRVhDKT4) or read on.
 
@@ -17,29 +21,23 @@ A screen that shows only the answer would look healthy both times. The trace doe
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/degraded_trace_dark.svg"><img src="docs/degraded_trace_light.svg" alt="Trace of the second debate. Iris has two failed attempts marked 503 during the openings and never appears again."></picture>
 
-## Try it
+## ✨ Technologies
 
-You need Node 22.18 or newer. No account, no key, no cost.
+- `TypeScript`
+- `Node.js`
+- `OpenTelemetry`
+- `Jaeger`
+- `Prometheus`
+- `Grafana`
+- `Docker Compose`
+- `GitHub Actions`
 
-```bash
-git clone https://github.com/asafyace/agent-boardroom && cd agent-boardroom
-npm ci
-npm start
-```
+## 🚀 Features
 
-Open http://localhost:8080, start a debate, then pick a way to break one of the agents and start it again. You can also write your own question and members.
-
-For the full setup with an OpenTelemetry Collector, Jaeger, Prometheus alerts and a Grafana dashboard:
-
-```bash
-docker compose up --build -d
-npm run load      # 20 debates, some of them with a broken agent
-npm run verify    # asks Jaeger, Prometheus and Grafana what they saw
-```
-
-Grafana is on http://localhost:3000 and Jaeger is on http://localhost:16686.
-
-## What it shows
+- Start a debate, break one agent and run it again
+- Write your own question and members
+- One trace per debate, with alerts and a Grafana dashboard
+- Runs on a simulated model, or with an Anthropic or OpenAI key
 
 **A missing agent changes decisions, and it matters which one.** `npm run absences` repeats the same debate with 200 different seeds and takes one member away each time:
 
@@ -61,6 +59,32 @@ These are simulated agents that follow rules, so the numbers say nothing about a
 ```bash
 KEEP_HEALTHY_PERCENT=10 docker compose up -d
 ```
+
+## 📍 The Process
+
+This is a new version that starts from that mistake. Claude wrote the code, the tests and most of this text with me.
+
+## 🚦 Running the Project
+
+You need Node 22.18 or newer. No account, no key, no cost.
+
+```bash
+git clone https://github.com/asafyace/agent-boardroom && cd agent-boardroom
+npm ci
+npm start
+```
+
+Open http://localhost:8080, start a debate, then pick a way to break one of the agents and start it again. You can also write your own question and members.
+
+For the full setup with an OpenTelemetry Collector, Jaeger, Prometheus alerts and a Grafana dashboard:
+
+```bash
+docker compose up --build -d
+npm run load      # 20 debates, some of them with a broken agent
+npm run verify    # asks Jaeger, Prometheus and Grafana what they saw
+```
+
+Grafana is on http://localhost:3000 and Jaeger is on http://localhost:16686.
 
 ## How it works
 
@@ -116,9 +140,5 @@ What is not tested: the Anthropic and OpenAI clients have only talked to a local
 - Agents only talk. They have no tools and no memory between debates.
 - Grafana opens without a login, on your machine only.
 - The members are made up. Resemblance to your last meeting is accidental.
-
-## How it was built
-
-I had built a board of agents before. When a model call failed, that one quietly fell back to a canned answer, and nobody could tell. This is a new version that starts from that mistake. Claude wrote the code, the tests and most of this text with me.
 
 [MIT license](LICENSE)
