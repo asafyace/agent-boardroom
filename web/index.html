@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent boardroom</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Agent boardroom</h1>
+      <p id="mode"></p>
+    </header>
+
+    <form id="form">
+      <label class="question">Decision
+        <textarea name="question" rows="2" maxlength="240" required></textarea>
+      </label>
+      <div class="actions">
+        <label>Break something
+          <select name="fault">
+            <option value="">Nothing</option>
+            <option value="bad_json">Bad answer: first reply is not valid JSON</option>
+            <option value="slow">Slow: four extra seconds on every call</option>
+            <option value="verbose">Rambling: a very long and expensive reply</option>
+            <option value="down">Down: every call fails</option>
+          </select>
+        </label>
+        <label>For
+          <select name="target"></select>
+        </label>
+        <button type="submit">Start the debate</button>
+      </div>
+      <details>
+        <summary>Change the board</summary>
+        <label>Context
+          <textarea name="context" rows="3" maxlength="1200"></textarea>
+        </label>
+        <fieldset>
+          <legend>Options</legend>
+          <div id="options" class="rows"></div>
+          <button type="button" class="quiet" data-add="option">Add an option</button>
+        </fieldset>
+        <fieldset>
+          <legend>Members</legend>
+          <div id="members" class="rows"></div>
+          <button type="button" class="quiet" data-add="member">Add a member</button>
+        </fieldset>
+        <button type="button" class="quiet" id="reset">Go back to the original board</button>
+      </details>
+      <p id="error" role="alert" hidden></p>
+    </form>
+
+    <section aria-labelledby="stand">
+      <h2 id="stand">Where everyone stands</h2>
+      <div class="scroll" id="board"></div>
+      <ol id="lines" aria-live="polite"></ol>
+    </section>
+
+    <section aria-labelledby="happened">
+      <h2 id="happened">What really happened</h2>
+      <p id="trace_note"></p>
+      <div class="scroll" id="trace"></div>
+      <div class="scroll"><table id="totals"></table></div>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

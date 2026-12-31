@@ -1,0 +1,67 @@
+:root {
+  color-scheme: light dark;
+  --surface: #ffffff; --panel: #f5f7f9; --ink: #16202b; --muted: #57636f; --line: #d5dce3;
+  --side-a: #257de0; --side-b: #00b894; --side-c: #f47230; --side-d: #6a4ce2; --on-side: #ffffff;
+  --root: #16202b; --phase: #8b97a3; --call: #257de0; --error: #cf222e; --focus: #257de0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #0f151c; --panel: #17202a; --ink: #eef3f8; --muted: #9ba8b5; --line: #2f3b47;
+    --side-a: #338ced; --side-b: #00a888; --side-c: #e76624; --side-d: #9887ef;
+    --root: #eef3f8; --phase: #6b7885; --call: #338ced; --error: #ff6a69; --focus: #338ced;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface); color: var(--ink); font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
+main { max-width: 1008px; margin: 0 auto; padding: 28px 24px 64px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; }
+h1 { font-size: 26px; line-height: 1.2; margin: 0; letter-spacing: -.01em; }
+h2 { font-size: 18px; margin: 40px 0 10px; }
+p { margin: 0; }
+#mode, #trace_note { color: var(--muted); font-size: 14px; }
+form { margin-top: 20px; }
+label { display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
+textarea, input, select { font: inherit; font-size: 16px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 100%; min-width: 0; }
+textarea { resize: vertical; }
+.question textarea { font-size: 19px; font-weight: 600; }
+.actions { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; gap: 12px; align-items: end; margin-top: 12px; }
+button { font: inherit; font-weight: 600; color: var(--surface); background: var(--ink); border: 1px solid var(--ink); border-radius: 8px; padding: 9px 18px; cursor: pointer; }
+button:hover { opacity: .86; }
+button:disabled { opacity: .5; cursor: progress; }
+button.quiet { background: none; color: var(--ink); border-color: var(--line); font-weight: 400; font-size: 14px; padding: 6px 12px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+details { margin-top: 14px; }
+summary { cursor: pointer; font-size: 14px; }
+details[open] > * + * { margin-top: 14px; }
+fieldset { border: 0; padding: 0; margin: 0; }
+legend { font-weight: 600; padding: 0; margin-bottom: 6px; }
+.rows { display: grid; gap: 8px; margin-bottom: 8px; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: 8px; }
+.row.option { grid-template-columns: 32px minmax(0, 2.4fr) minmax(0, 1fr) minmax(0, 1fr) auto; align-items: center; }
+#error { margin-top: 12px; color: var(--error); font-weight: 600; }
+.scroll { overflow-x: auto; }
+.scroll svg { display: block; width: 100%; min-width: 720px; height: auto; }
+.seat { transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+.busy { animation: turn 4s linear infinite; }
+@keyframes turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .seat { transition: none; } .busy { animation: none; } }
+#lines { list-style: none; margin: 14px 0 0; padding: 0; max-height: 330px; overflow-y: auto; border-top: 1px solid var(--line); }
+#lines li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+#lines b { font-weight: 600; }
+#lines li.question { color: var(--muted); }
+#lines li.verdict { font-weight: 600; }
+#lines li.absent { color: var(--error); }
+table { border-collapse: collapse; width: 100%; margin-top: 18px; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { color: var(--muted); font-weight: 400; }
+th:first-child, td:first-child { text-align: left; padding-left: 0; }
+td.bad { color: var(--error); font-weight: 600; }
+code { font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+@media (max-width: 680px) {
+  main { padding: 20px 16px 48px; }
+  .actions { grid-template-columns: 1fr; }
+  .row { grid-template-columns: 1fr 1fr; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .row.option { grid-template-columns: 32px 1fr; }
+  .row.option > :nth-child(n + 3) { grid-column: 2; }
+  #lines li { grid-template-columns: 1fr; gap: 0; }
+}

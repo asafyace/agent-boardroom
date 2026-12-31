@@ -1,0 +1,18 @@
+{
+  "members": [
+    { "id": "maya", "name": "Maya", "role": "SRE lead", "priorities": ["reliability", "simplicity"] },
+    { "id": "omar", "name": "Omar", "role": "Platform engineer", "priorities": ["simplicity", "cost"] },
+    { "id": "lena", "name": "Lena", "role": "Finance partner", "priorities": ["cost", "simplicity"] },
+    { "id": "iris", "name": "Iris", "role": "Security lead", "priorities": ["security", "reliability"] },
+    { "id": "theo", "name": "Theo", "role": "Support lead", "priorities": ["reliability", "cost"] }
+  ],
+  "decision": {
+    "question": "Our tracing bill doubled this year. Which traces should we keep?",
+    "context": "Forty services, one platform team, and an incident last month that took three hours to explain.",
+    "options": [
+      { "id": "A", "label": "Keep every trace", "strengths": ["reliability", "security"], "weaknesses": ["cost"] },
+      { "id": "B", "label": "Keep errors and slow requests, sample the rest", "strengths": ["cost", "reliability"], "weaknesses": ["simplicity"] },
+      { "id": "C", "label": "Keep one trace in ten", "strengths": ["simplicity", "cost"], "weaknesses": ["reliability", "security"] }
+    ]
+  }
+}
