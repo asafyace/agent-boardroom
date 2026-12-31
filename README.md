@@ -1,5 +1,7 @@
 # Agent boardroom
 
+[![tests](https://github.com/asafyace/agent-boardroom/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/asafyace/agent-boardroom/actions/workflows/test.yml) [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 I had built a board of agents before. When a model call failed, that one quietly fell back to a canned answer, and nobody could tell.
 
 Five AI agents debate a decision and vote, and OpenTelemetry shows who broke, what it cost and whether the answer changed.
