@@ -2,6 +2,10 @@
 
 Five AI agents debate a decision and vote. When one of them quietly breaks, the board still answers with full confidence, and the answer can be a different one. This project makes that visible.
 
+[Watch the two and a half minute video](https://youtu.be/GbJWRVhDKT4) or read on.
+
+<a href="https://youtu.be/GbJWRVhDKT4"><img src="docs/video.png" alt="Video: one AI broke, the vote changed. Five robots at a table, the middle one is broken." width="560"></a>
+
 <table>
 <tr><th>Everybody is present: B wins</th></tr>
 <tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/healthy_board_dark.svg"><img src="docs/healthy_board_light.svg" alt="Maya, Lena, Iris and Theo back option B, Omar backs option C. Option B is chosen."></picture></td></tr>
